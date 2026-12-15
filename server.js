@@ -12,6 +12,43 @@ const VENMO_USERNAME = (process.env.VENMO_USERNAME || '').replace(/^@/, '');
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
 
 const SCENTS = ['Leather', 'Cedar', 'Bay Rum', 'Teakwood', 'Sandalwood', 'Sweet Tobacco'];
+
+// Minecraft-style splash text: philosophy, soapified. One at random per page load.
+const SPLASHES = [
+  'All is governed by soap and soap!',
+  'I lather, therefore I am!',
+  'To be or not to be... clean!',
+  'The unexamined bar is not worth washing with!',
+  'Man is condemned to be clean!',
+  'God is dead, soap remains!',
+  'Soap is the opium of the people!',
+  'What does not kill me makes me cleaner!',
+  'The only true wisdom is knowing you need soap!',
+  'We are what we repeatedly wash!',
+  'Soap is power!',
+  'All men by nature desire to wash!',
+  'The soap is not the territory!',
+  'Equivalent exchange: dirt for soap!',
+  'Love is the potential, soap is the power!',
+  'Chance is potential that has not picked a scent!',
+  'Soap soap soap soap!',
+  'Also try the six-pack!',
+  '100% handmade!',
+  'Yin! Yang! Soap!',
+  'Contains no true black!',
+  'Conversation: $5. Comes with soap!',
+  'Buy five, get one free!',
+  'As seen at church!',
+  'The balance always settles... in the tub!',
+  'Soap is the first mitochondria!',
+  'Power and potential, lather and rinse!',
+  'Bulk and matter, lather and rinse!',
+  'Now I am the karma!',
+  'Wash responsibly!',
+  'Schpligg!',
+  'Disclaimer: may contain small flakes of TPU!',
+];
+const splash = () => SPLASHES[Math.floor(Math.random() * SPLASHES.length)];
 const PRICE_SINGLE = 5;
 const PRICE_SIXPACK = 25;
 const SHIPPING_FLAT = 6;
@@ -108,6 +145,10 @@ function page(title, body) {
   .yy { width:84px; height:84px; margin:0 auto 1rem; }
   h1 { margin:0; font-size:2.2rem; letter-spacing:.02em; }
   .tag { font-style:italic; opacity:.75; margin-top:.3rem; }
+  .splash { display:inline-block; color:#b8860b; font-weight:bold; font-size:1.05rem;
+    transform:rotate(-4deg); margin-top:.6rem; text-shadow:1px 1px 0 rgba(0,0,0,.15);
+    animation:pulse 1.2s ease-in-out infinite alternate; }
+  @keyframes pulse { from { transform:rotate(-4deg) scale(1); } to { transform:rotate(-4deg) scale(1.06); } }
   main { max-width:640px; margin:0 auto; padding:1rem 1.2rem 3rem; }
   .card { background:#fff; border:1px solid #e2d9c8; border-radius:12px; padding:1.2rem; margin:1rem 0; }
   .price { font-size:1.4rem; font-weight:bold; }
@@ -140,7 +181,7 @@ function storefront(error) {
   const scentOptions = SCENTS.map(s => `<option>${esc(s)}</option>`).join('');
   return page("Reed's Soapworks", `
 <header>${YINYANG}<h1>Reed's Soapworks</h1>
-<div class="tag">soap soap soap soap</div></header>
+<div><span class="splash">${esc(splash())}</span></div></header>
 <main>
 <p>Handmade yin-yang soap bars, poured in small batches. One white lobe, one colored lobe, scented with the Gentlemen's set: ${SCENTS.join(', ').toLowerCase()}.</p>
 ${error ? `<div class="card" style="border-color:#c0392b">${esc(error)}</div>` : ''}
